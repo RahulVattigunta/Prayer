@@ -41,16 +41,20 @@ if (out.includes('src="') && /<script\b[^>]*\bsrc=/.test(out)) {
 
 writeFileSync(join(DIST, 'card-standalone.html'), out);
 
-// the embed flavour: title + head bits + body contents, no page skeleton
+// The embed flavour: title + head bits + body contents, no page skeleton.
+// Vite hoists the module script into <head>, so it has to be pulled out
+// explicitly — taking only the <body> would ship a card with no behaviour.
 const title = out.match(/<title>[\s\S]*?<\/title>/)?.[0] ?? '';
+const script = out.match(/<script\b[^>]*type="module"[^>]*>[\s\S]*?<\/script>/)?.[0] ?? '';
+if (!script) throw new Error('No inline module script found for the embed build.');
 // keep every font link, not just the first — the preconnects come before
 // the stylesheet, and matching only one would drop the faces entirely
 const fonts = (out.match(/<link\b[^>]*fonts\.(?:googleapis|gstatic)\.com[^>]*>/g) ?? []).join('\n');
 const style = out.match(/<style>[\s\S]*?<\/style>/)?.[0] ?? '';
 const body = out.match(/<body>([\s\S]*)<\/body>/)?.[1] ?? '';
 
-writeFileSync(join(DIST, 'card-embed.html'), [title, fonts, style, body].join('\n'));
+writeFileSync(join(DIST, 'card-embed.html'), [title, fonts, style, body, script].join('\n'));
 
 const kb = (s) => `${(Buffer.byteLength(s) / 1024).toFixed(1)} kB`;
 console.log(`dist/card-standalone.html  ${kb(out)}`);
-console.log(`dist/card-embed.html       ${kb([title, fonts, style, body].join('\n'))}`);
+console.log(`dist/card-embed.html       ${kb([title, fonts, style, body, script].join('\n'))}`);
