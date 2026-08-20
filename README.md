@@ -109,12 +109,43 @@ it looks the same on every device rather than following a dark-mode setting.
 It also honours `prefers-reduced-motion` — the drifting petals stop and the
 transitions collapse for anyone who asks their device for less movement.
 
-## Deploying
+## Hosting it
 
-`npm run build` writes a static `dist/` you can host anywhere. For GitHub Pages,
-`vite.config.js` already sets `base` to `/Prayer/` in production builds; point
-Pages at the built output and the card is live at
-`https://<user>.github.io/Prayer/`.
+### GitHub Pages (free, and the link never expires)
+
+`.github/workflows/deploy.yml` builds and publishes on every push to `main`.
+It needs one setting turned on first, once:
+
+**Settings → Pages → Build and deployment → Source: _GitHub Actions_**
+
+Merge this branch into `main` and the workflow runs. The card lands at
+`https://<user>.github.io/Prayer/` — `vite.config.js` already sets Vite's
+`base` to `/Prayer/` for production builds, so the assets resolve.
+
+Watch the run under the repository's **Actions** tab; the deploy step prints
+the live URL when it finishes.
+
+### One file, no host at all
+
+```bash
+npm run build:single
+```
+
+Writes `dist/card-standalone.html` — the whole card, CSS and JS inlined, in a
+single file. Open it by double-clicking, put it on any static host, or send it
+as an attachment. The only thing it fetches is the Google Fonts stylesheet, and
+it degrades to its fallback faces without it.
+
+The same command also writes `dist/card-embed.html`, which is the same content
+without the `<html>`/`<head>`/`<body>` wrapper, for hosts that supply their own
+document skeleton.
+
+### Anywhere else
+
+`npm run build` writes a plain static `dist/`. Netlify, Vercel, Cloudflare
+Pages, or any web server will serve it — set the build command to `npm run
+build` and the publish directory to `dist`. If the site is served from a domain
+root rather than a subpath, change `base` in `vite.config.js` to `'/'`.
 
 ## Fonts
 

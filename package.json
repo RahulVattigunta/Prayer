@@ -8,6 +8,7 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
+    "build:single": "vite build && node scripts/build-single-file.mjs",
     "host": "vite --host"
   },
   "devDependencies": {
