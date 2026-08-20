@@ -40,11 +40,13 @@ using, since the card is designed for a phone screen first.
 index.html              markup + the SVG botanical library (sprig, bud, rose, wreath)
 src/
   main.js               wires the modules to the DOM
-  content.js            every word written for Alyssa — verses, petal lines
+  content.js            every word written for Alyssa — the story, verses, petal lines
   js/
     deck.js             card navigation: buttons, swipe, arrow keys
     paper.js            generates the paper grain texture at runtime
     petals.js           the drifting petals on the canvas layer
+    characters.js       draws the two of you, with swappable expressions
+    story.js            plays the conversation, including the choice
     verses.js           the scripture card
     peony.js            the flower you pull petals from
     breathe.js          the bloom that opens and closes with your breath
@@ -64,8 +66,35 @@ src/
 
 All the copy lives in two places:
 
-- **`src/content.js`** — the six scripture verses and the six petal lines.
+- **`src/content.js`** — the story beats, the six scripture verses, and the six
+  petal lines.
 - **`index.html`** — the cover, the greeting, the letter, and the closing card.
+
+### The story card
+
+`STORY` in `src/content.js` is a list of beats played one tap at a time. A beat
+is either a spoken line:
+
+```js
+{ who: 'her', mood: 'worried', text: "Ugh. It's today." }
+```
+
+or a fork, where she picks what she says and he answers accordingly before the
+conversation rejoins the main thread:
+
+```js
+{
+  prompt: 'What do you tell him?',
+  choices: [
+    { label: '…', say: { who: 'her', … }, reply: { who: 'him', … } },
+    …
+  ]
+}
+```
+
+Available moods are `neutral`, `soft`, `warm`, `smile`, `beam`, `worried`,
+`sheepish`, `brave`, and `surprised` — see `MOODS` in `src/js/characters.js`.
+Add, cut, or rewrite beats freely; the card plays whatever is in the list.
 
 The letter is signed `— praying for you` near the bottom of `index.html`;
 change that line to sign it however you like.

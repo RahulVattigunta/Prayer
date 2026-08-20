@@ -27,6 +27,14 @@
   --petal-edge: #d49a94;
   --petal-crease: #cf918b;
 
+  /* the two of you */
+  --skin: #e9c3a4;
+  --skin-line: #c99a76;
+  --cheek: rgba(216, 122, 118, 0.42);
+  --hair-her: #4a2f31;
+  --hair-him: #3a2a24;
+  --feature: #4a3229;
+
   /* foliage + foil */
   --sage: #8b9c7d;
   --sage-deep: #6b7d5e;

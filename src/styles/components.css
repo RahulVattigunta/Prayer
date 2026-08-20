@@ -178,6 +178,143 @@
   box-shadow: none;
 }
 
+/* --- the story card ------------------------------------------ */
+
+.story {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  width: 100%;
+}
+
+.story__bubble {
+  position: relative;
+  align-self: center;
+  max-width: 30ch;
+  min-height: 5.6em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 16px 20px;
+  background: rgba(255, 253, 248, 0.72);
+  border: 1px solid var(--rule-plum);
+  border-radius: 14px;
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--ink);
+  opacity: 0;
+  transform: translateY(6px);
+  transition:
+    opacity 0.35s ease,
+    transform 0.35s var(--ease-settle);
+}
+
+.story__bubble.show {
+  opacity: 1;
+  transform: none;
+}
+
+/* the tail points at whoever is talking */
+.story__bubble::after {
+  content: "";
+  position: absolute;
+  bottom: -7px;
+  width: 12px;
+  height: 12px;
+  background: rgba(255, 253, 248, 0.72);
+  border-right: 1px solid var(--rule-plum);
+  border-bottom: 1px solid var(--rule-plum);
+  transform: rotate(45deg);
+  transition: left 0.35s var(--ease-settle);
+}
+
+.story__bubble[data-who="him"]::after {
+  left: 22%;
+}
+
+.story__bubble[data-who="her"]::after {
+  left: 74%;
+}
+
+/* at a fork nobody is speaking, so the tail steps aside */
+.story__bubble[data-who="prompt"] {
+  font-family: var(--display);
+  color: var(--plum-deep);
+  background: transparent;
+  border-style: dashed;
+}
+
+.story__bubble[data-who="prompt"]::after {
+  display: none;
+}
+
+.story__cast {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 26px;
+  width: 100%;
+  cursor: pointer;
+}
+
+.story__char {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  opacity: 0.45;
+  transform: scale(0.92);
+  transition:
+    opacity 0.35s ease,
+    transform 0.35s var(--ease-spring);
+}
+
+.story__char svg {
+  width: 88px;
+  height: 121px;
+  display: block;
+}
+
+.story__char figcaption,
+.story__name {
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--plum);
+  opacity: 0.8;
+}
+
+/* the one talking leans in */
+.story__cast[data-speaking="him"] .story__char[data-who="him"],
+.story__cast[data-speaking="her"] .story__char[data-who="her"] {
+  opacity: 1;
+  transform: scale(1.04);
+}
+
+/* display:flex outranks the UA rule for [hidden], so state it explicitly
+   or the container keeps its gap in the layout while "hidden" */
+.story__choices[hidden] {
+  display: none;
+}
+
+.story__choices {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  width: 100%;
+  max-width: 300px;
+}
+
+.story__choice {
+  text-transform: none;
+  letter-spacing: 0.02em;
+  font-size: 0.92rem;
+  padding: 12px 18px;
+}
+
 /* --- scripture ----------------------------------------------- */
 
 .verse {

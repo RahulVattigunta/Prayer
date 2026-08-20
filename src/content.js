@@ -3,6 +3,53 @@
  * changed without touching any behaviour.
  */
 
+/**
+ * The story card, played out a line at a time.
+ *
+ * Beats are either a spoken line ({ who, mood, text }) or a fork
+ * ({ prompt, choices }) where she picks what she says next. A fork's
+ * branches each carry her line and his answer, then the story rejoins
+ * the main thread — so the choice changes the conversation without
+ * splitting it.
+ */
+export const STORY = [
+  { who: 'her', mood: 'worried', text: "Ugh. It's today. The root canal." },
+  { who: 'him', mood: 'soft', text: "I know. I've been thinking about it all morning." },
+  { who: 'her', mood: 'brave', text: "I'm fine. It's not a big deal." },
+  { who: 'her', mood: 'sheepish', text: '...okay. It is a little bit of a deal.' },
+  {
+    prompt: 'What do you tell him?',
+    choices: [
+      {
+        label: 'Admit the scary part',
+        say: { who: 'her', mood: 'worried', text: 'What if it really hurts?' },
+        reply: {
+          who: 'him',
+          mood: 'soft',
+          text: "Then it hurts for an hour, and then it's over, and you get soup for dinner."
+        }
+      },
+      {
+        label: 'Play it cool',
+        say: { who: 'her', mood: 'brave', text: "Honestly? I've had worse Tuesdays." },
+        reply: {
+          who: 'him',
+          mood: 'warm',
+          text: "You have. And you got through every one of them, which is sort of my point."
+        }
+      }
+    ]
+  },
+  { who: 'him', mood: 'smile', text: "Also — I've been praying about it." },
+  { who: 'her', mood: 'surprised', text: 'You have?' },
+  { who: 'him', mood: 'warm', text: 'Since this morning. By name. Yours.' },
+  { who: 'her', mood: 'soft', text: '...that actually helps more than I expected it to.' },
+  { who: 'him', mood: 'warm', text: "Good. That's the whole idea." },
+  { who: 'her', mood: 'smile', text: 'Okay. Okay. I can do this.' },
+  { who: 'him', mood: 'beam', text: 'Alyssa, you can absolutely do this.' },
+  { who: 'her', mood: 'beam', text: 'Thank you. Really.' }
+];
+
 export const VERSES = [
   {
     text: 'Do not be anxious about anything, but in every situation, by prayer and petition, present your requests to God.',

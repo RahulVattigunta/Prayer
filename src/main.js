@@ -3,6 +3,7 @@ import './styles/main.css';
 import { initPaperGrain } from './js/paper.js';
 import { initPetals } from './js/petals.js';
 import { initDeck } from './js/deck.js';
+import { initStory } from './js/story.js';
 import { initVerses } from './js/verses.js';
 import { initPeony } from './js/peony.js';
 import { initBreathe } from './js/breathe.js';
@@ -23,6 +24,16 @@ const deck = initDeck({
 
 // breaking the seal opens the card
 $('#seal').addEventListener('click', () => deck.go(1));
+
+initStory({
+  herSvg: $('#charHer'),
+  himSvg: $('#charHim'),
+  bubbleEl: $('#storyBubble'),
+  castEl: $('#storyCast'),
+  choicesEl: $('#storyChoices'),
+  nextButton: $('#storyNext'),
+  hintEl: $('#storyHint')
+});
 
 initVerses({
   textEl: $('#verse'),
