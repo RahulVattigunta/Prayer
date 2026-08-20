@@ -1,0 +1,105 @@
+/* ---------------------------------------------------------------
+   The card stock itself, and the deck it belongs to.
+
+   Only one card is in normal flow at a time (.active); the rest are
+   absolutely positioned underneath it, so the deck sizes itself to
+   whichever card is showing.
+   --------------------------------------------------------------- */
+
+.stage {
+  position: relative;
+}
+
+.card {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 100%;
+
+  /* --paper-tex is a grain texture generated at runtime; the
+     fallback keeps the card valid before that lands */
+  background:
+    var(--paper-tex, none),
+    linear-gradient(158deg, var(--paper) 0%, var(--paper-deep) 100%);
+  background-blend-mode: multiply, normal;
+
+  border-radius: 3px;
+  padding: 30px 26px 34px;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.5) inset,
+    0 18px 40px -12px rgba(0, 0, 0, 0.55),
+    0 40px 70px -30px rgba(0, 0, 0, 0.5);
+
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(14px) scale(0.985) rotate(-0.4deg);
+  transition:
+    opacity 0.4s ease,
+    transform 0.5s var(--ease-settle),
+    visibility 0.4s;
+  pointer-events: none;
+}
+
+.card.active {
+  position: relative;
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  pointer-events: auto;
+}
+
+/* letterpress double rule, struck just inside the trim */
+.card::after {
+  content: "";
+  position: absolute;
+  inset: 11px;
+  border: 1px solid var(--rule-plum);
+  border-radius: 1px;
+  pointer-events: none;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 15px;
+  border: 1px solid var(--rule-plum-faint);
+  border-radius: 1px;
+  pointer-events: none;
+}
+
+.card-inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 16px;
+  min-height: 500px;
+  justify-content: center;
+  padding: 14px 6px;
+}
+
+/* the letter card sets its own text ragged-right */
+.card-inner.flush-left {
+  align-items: flex-start;
+  text-align: left;
+}
+
+.cover-mark {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cover-mark__caption {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.cover-mark__caption .label {
+  letter-spacing: 0.3em;
+}

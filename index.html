@@ -1,837 +1,201 @@
-<title>A Card for Alyssa</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Gilda+Display&family=Petit+Formal+Script&display=swap">
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A Card for Alyssa</title>
+  <meta name="description" content="A keepsake card of prayer and encouragement for Alyssa.">
+  <meta name="theme-color" content="#2f262c">
 
-<style>
-  :root{
-    /* deliberately single-theme: this is a printed card, it has one look */
-    --paper:#f7f1e6;
-    --paper-deep:#efe6d6;
-    --paper-edge:#e3d7c2;
-    --ink:#3b2f36;
-    --ink-soft:#6c5b62;
-    --plum:#7a3f57;
-    --plum-deep:#5c2c42;
-    --blush:#e6b3ae;
-    --blush-pale:#f2d6cf;
-    --sage:#8b9c7d;
-    --sage-deep:#6b7d5e;
-    --gold:#b58a4a;
-    --rule: rgba(59,47,54,0.16);
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Gilda+Display&family=Petit+Formal+Script&display=swap">
+</head>
+<body>
 
-    --display:"Gilda Display","Hoefler Text",Georgia,serif;
-    --body:"EB Garamond","Iowan Old Style",Georgia,serif;
-    --script:"Petit Formal Script",cursive;
-  }
+  <canvas id="petals" aria-hidden="true"></canvas>
 
-  *{ box-sizing:border-box; }
-  html,body{ margin:0; padding:0; }
-
-  body{
-    background:
-      radial-gradient(ellipse 90% 60% at 50% 0%, #6f5a63 0%, transparent 60%),
-      linear-gradient(170deg, #4a3b43 0%, #2f262c 100%);
-    background-color:#2f262c;
-    color: var(--ink);
-    font-family: var(--body);
-    min-height:100vh;
-    -webkit-font-smoothing:antialiased;
-    overflow-x:hidden;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    padding: 26px 16px 30px;
-  }
-
-  #petals{ position:fixed; inset:0; z-index:5; pointer-events:none; }
-
-  .deck{
-    position:relative;
-    width:min(94vw, 430px);
-    z-index:2;
-  }
-
-  /* --- the card itself --- */
-  .stage{
-    position:relative;
-    transition: height .45s cubic-bezier(.2,.7,.3,1);
-  }
-
-  .card{
-    position:absolute;
-    inset:0 auto auto 0;
-    width:100%;
-    background:
-      var(--paper-tex, none),
-      linear-gradient(158deg, var(--paper) 0%, var(--paper-deep) 100%);
-    background-blend-mode: multiply, normal;
-    border-radius:3px;
-    padding:30px 26px 34px;
-    box-shadow:
-      0 1px 0 rgba(255,255,255,0.5) inset,
-      0 18px 40px -12px rgba(0,0,0,0.55),
-      0 40px 70px -30px rgba(0,0,0,0.5);
-    opacity:0;
-    visibility:hidden;
-    transform: translateY(14px) scale(.985) rotate(-.4deg);
-    transition: opacity .4s ease, transform .5s cubic-bezier(.2,.7,.3,1), visibility .4s;
-    pointer-events:none;
-  }
-  .card.active{
-    opacity:1;
-    visibility:visible;
-    transform:none;
-    pointer-events:auto;
-    position:relative;
-  }
-
-  /* letterpress double rule inside the card */
-  .card::after{
-    content:"";
-    position:absolute;
-    inset:11px;
-    border:1px solid rgba(122,63,87,0.22);
-    border-radius:1px;
-    pointer-events:none;
-  }
-  .card::before{
-    content:"";
-    position:absolute;
-    inset:15px;
-    border:1px solid rgba(122,63,87,0.10);
-    border-radius:1px;
-    pointer-events:none;
-  }
-
-  .card-inner{
-    position:relative;
-    z-index:1;
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    text-align:center;
-    gap:16px;
-    min-height: 500px;
-    justify-content:center;
-    padding: 14px 6px;
-  }
-
-  /* --- type --- */
-  .label{
-    font-family: var(--body);
-    font-size:.66rem;
-    letter-spacing:.26em;
-    text-transform:uppercase;
-    color: var(--plum);
-    opacity:.75;
-    font-weight:600;
-  }
-  h1,h2{
-    font-family: var(--display);
-    font-weight:400;
-    color: var(--plum-deep);
-    margin:0;
-    text-wrap:balance;
-    line-height:1.22;
-  }
-  h1{ font-size: clamp(1.9rem, 7.4vw, 2.35rem); }
-  h2{ font-size: clamp(1.35rem, 5.6vw, 1.6rem); }
-  .script{
-    font-family: var(--script);
-    color: var(--plum);
-    line-height:1.3;
-  }
-  .name{
-    font-family: var(--script);
-    font-size: clamp(3rem, 13vw, 3.9rem);
-    color: var(--plum);
-    line-height:1;
-    display:block;
-  }
-  p{
-    font-size:1.03rem;
-    line-height:1.68;
-    color: var(--ink);
-    margin:0;
-    max-width:31ch;
-  }
-  p.soft{ color: var(--ink-soft); }
-  .small{ font-size:.85rem; }
-
-  .rule-orn{
-    display:flex; align-items:center; justify-content:center; gap:9px;
-    width:100%; max-width:210px;
-  }
-  .rule-orn::before,.rule-orn::after{
-    content:""; height:1px; flex:1; background: var(--rule);
-  }
-  .rule-orn svg{ width:15px; height:15px; color: var(--sage); }
-
-  /* --- botanical art --- */
-  .art{ color: var(--sage); }
-  .art-wreath{ width: 230px; height: 230px; color: var(--sage); }
-  .art-sprig{ width:120px; height:52px; color: var(--sage); }
-
-  /* --- controls --- */
-  .controls{
-    margin-top:20px;
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    gap:14px;
-  }
-  .nav{
-    appearance:none;
-    background: rgba(247,241,230,0.08);
-    border:1px solid rgba(247,241,230,0.28);
-    color:#f0e6d8;
-    font-family: var(--body);
-    font-size:.82rem;
-    letter-spacing:.1em;
-    text-transform:uppercase;
-    padding:9px 17px;
-    border-radius:2px;
-    cursor:pointer;
-    transition: background .2s ease, border-color .2s ease, opacity .2s ease;
-  }
-  .nav:hover{ background: rgba(247,241,230,0.16); border-color: rgba(247,241,230,0.5); }
-  .nav:focus-visible{ outline:2px solid var(--blush); outline-offset:3px; }
-  .nav[disabled]{ opacity:.28; cursor:default; }
-  .buds{ display:flex; gap:8px; }
-  .buds button{
-    width:9px; height:9px; padding:0; border-radius:50%;
-    border:1px solid rgba(247,241,230,0.45);
-    background:transparent; cursor:pointer;
-    transition: background .25s ease, transform .25s ease;
-  }
-  .buds button.on{ background: var(--blush); border-color: var(--blush); transform: scale(1.15); }
-
-  /* --- seal / cover --- */
-  .seal{
-    width:64px; height:64px; border-radius:50%;
-    background: radial-gradient(circle at 34% 30%, #9c4f6c, var(--plum-deep) 72%);
-    display:flex; align-items:center; justify-content:center;
-    color: var(--blush-pale);
-    font-family: var(--display);
-    font-size:1.25rem;
-    box-shadow: 0 5px 14px rgba(92,44,66,.42), inset 0 -3px 7px rgba(0,0,0,.28), inset 0 3px 6px rgba(255,255,255,.14);
-    border:none; cursor:pointer;
-    transition: transform .25s cubic-bezier(.34,1.5,.64,1), box-shadow .25s ease;
-  }
-  .seal:hover{ transform: scale(1.07) rotate(-5deg); box-shadow: 0 8px 20px rgba(92,44,66,.5), inset 0 -3px 7px rgba(0,0,0,.28); }
-  .seal:focus-visible{ outline:2px solid var(--gold); outline-offset:4px; }
-
-  /* --- verse --- */
-  .verse{
-    font-family: var(--display);
-    font-size:1.24rem;
-    line-height:1.55;
-    color: var(--plum-deep);
-    max-width:26ch;
-    min-height:6.2em;
-    display:flex; align-items:center; justify-content:center;
-    transition: opacity .3s ease;
-  }
-  .verse-ref{
-    font-size:.72rem; letter-spacing:.22em; text-transform:uppercase;
-    color: var(--gold); font-weight:600;
-  }
-
-  /* --- petal pull --- */
-  .peony{ width:min(78vw,260px); height:min(78vw,260px); overflow:visible; }
-  .pt{
-    cursor:pointer;
-    transition: transform .75s cubic-bezier(.3,.9,.4,1), opacity .75s ease;
-    transform-origin:130px 130px;
-  }
-  .pt:hover .pt-shape{ filter: brightness(1.05); }
-  .pt.gone{ opacity:0; pointer-events:none; }
-  .pt:focus-visible{ outline:none; }
-  .pt:focus-visible .pt-shape{ stroke:#b58a4a; stroke-width:2.5; }
-  .said{
-    font-family: var(--display);
-    font-size:1.1rem;
-    line-height:1.55;
-    color: var(--plum-deep);
-    max-width:27ch;
-    min-height:4.6em;
-    display:flex; align-items:center; justify-content:center;
-    opacity:0; transform: translateY(5px);
-    transition: opacity .4s ease, transform .4s ease;
-  }
-  .said.show{ opacity:1; transform:none; }
-
-  /* --- breathe --- */
-  .breath-wrap{ width:210px; height:210px; display:flex; align-items:center; justify-content:center; position:relative; }
-  #breathBloom{ width:100%; height:100%; transition: transform 4s cubic-bezier(.4,0,.4,1); transform: scale(.58); }
-  #breathBloom.open{ transform: scale(1); }
-  .breath-word{
-    position:absolute; inset:0;
-    display:flex; align-items:center; justify-content:center;
-    font-family: var(--script); font-size:1.5rem; color: var(--plum-deep);
-    pointer-events:none;
-  }
-  .breath-btn{
-    appearance:none; background:transparent;
-    border:1px solid rgba(122,63,87,.35); color: var(--plum);
-    font-family: var(--body); font-size:.78rem; letter-spacing:.16em; text-transform:uppercase;
-    padding:9px 20px; border-radius:2px; cursor:pointer;
-    transition: background .2s ease, color .2s ease;
-  }
-  .breath-btn:hover{ background: rgba(122,63,87,.08); }
-  .breath-btn:focus-visible{ outline:2px solid var(--gold); outline-offset:3px; }
-
-  /* --- letter --- */
-  .letter{
-    font-size:1.02rem; line-height:1.78; color: var(--ink);
-    text-align:left; max-width:33ch;
-  }
-  .letter em{ color: var(--plum); font-style:italic; }
-  .sign{
-    display:block; margin-top:18px;
-    font-family: var(--script); font-size:1.5rem; color: var(--plum);
-    text-align:right;
-  }
-
-  /* --- candle --- */
-  .candle-row{
-    display:flex; flex-wrap:wrap; justify-content:center; align-items:flex-end;
-    gap:9px; min-height:56px; max-width:280px;
-  }
-  .mini{ width:15px; height:40px; animation: rise .45s cubic-bezier(.34,1.4,.6,1) both; }
-  @keyframes rise{ from{opacity:0; transform:translateY(7px) scale(.8);} to{opacity:1; transform:none;} }
-  .tally{ font-family: var(--display); color: var(--plum); font-size:.95rem; }
-
-  .press{
-    appearance:none;
-    background: linear-gradient(180deg,#8a4a63,var(--plum-deep));
-    border:none; color:#f6e9e2;
-    font-family: var(--body); font-size:.8rem; letter-spacing:.16em; text-transform:uppercase;
-    padding:11px 24px; border-radius:2px; cursor:pointer;
-    box-shadow:0 4px 12px rgba(92,44,66,.35);
-    transition: transform .15s ease, box-shadow .2s ease;
-  }
-  .press:hover{ transform:translateY(-1px); box-shadow:0 7px 18px rgba(92,44,66,.45); }
-  .press:active{ transform:none; }
-  .press:focus-visible{ outline:2px solid var(--gold); outline-offset:3px; }
-
-  .hint{ font-size:.78rem; color: var(--ink-soft); letter-spacing:.02em; }
-
-  .heart{
-    appearance:none; background:none; border:none; cursor:pointer;
-    width:44px; height:44px; color: var(--blush);
-    transition: transform .25s cubic-bezier(.34,1.5,.64,1), color .3s ease;
-  }
-  .heart.lit{ color: var(--plum); transform: scale(1.12); }
-  .heart:focus-visible{ outline:2px solid var(--gold); outline-offset:3px; }
-
-  @media (prefers-reduced-motion: reduce){
-    *{ animation-duration:.01ms !important; transition-duration:.01ms !important; }
-  }
-</style>
-
-<canvas id="petals" aria-hidden="true"></canvas>
-
-<!-- botanical line-art library -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <!-- eucalyptus-style sprig, drawn as stroked contours -->
-    <symbol id="sprig" viewBox="0 0 120 52">
-      <g fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round">
-        <path d="M4 44 C30 40 62 32 112 12"/>
-        <path d="M22 41 C24 32 33 27 41 29 C39 37 31 43 22 41Z"/>
-        <path d="M28 43 C24 50 28 56 35 55 C37 49 34 43 28 43Z" opacity=".85"/>
-        <path d="M46 35 C48 26 57 21 65 23 C63 31 55 37 46 35Z"/>
-        <path d="M52 37 C48 44 52 50 59 49 C61 43 58 37 52 37Z" opacity=".85"/>
-        <path d="M70 28 C72 19 81 14 89 16 C87 24 79 30 70 28Z"/>
-        <path d="M76 30 C72 37 76 43 83 42 C85 36 82 30 76 30Z" opacity=".85"/>
-        <path d="M94 20 C96 13 103 9 110 11 C108 17 101 22 94 20Z"/>
-      </g>
-    </symbol>
-
-    <!-- small closed bud on a stem -->
-    <symbol id="bud" viewBox="0 0 24 24">
-      <g fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round">
-        <path d="M12 22 L12 12"/>
-        <path d="M12 12 C7 11 5 6 8 3 C12 4 14 8 12 12Z"/>
-        <path d="M12 12 C17 11 19 6 16 3 C12 4 10 8 12 12Z"/>
-        <path d="M12 17 C9 17 7 15 7 13 C10 13 12 15 12 17Z"/>
-      </g>
-    </symbol>
-
-    <!-- a small drawn rose, spiral contour -->
-    <symbol id="rose" viewBox="0 0 40 40">
-      <g fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round">
-        <path d="M20 12 C17 12 16 15 18 17 C21 19 24 16 23 13 C22 9 17 8 14 11 C10 15 12 22 18 24 C25 26 31 20 29 12 C27 5 19 2 12 6 C5 10 4 21 11 28 C17 34 29 33 34 25"/>
-        <path d="M8 30 C4 31 2 35 4 38"/>
-        <path d="M32 30 C36 31 38 34 36 37"/>
-      </g>
-    </symbol>
-
-    <!-- half wreath used on the cover -->
-    <symbol id="wreath" viewBox="0 0 230 230">
-      <g fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round">
-        <path d="M115 18 C58 18 18 58 18 115 C18 172 58 212 115 212 C172 212 212 172 212 115 C212 58 172 18 115 18" opacity=".18"/>
-      </g>
-      <g>
-        <!-- left side, sweeping up from the bottom -->
-        <use href="#sprig" x="10" y="150" width="120" height="52" transform="rotate(-62 70 176)"/>
-        <use href="#sprig" x="6"  y="66"  width="112" height="48" transform="rotate(-116 62 90)"/>
-        <!-- right side, mirrored about the vertical centre line x=115 -->
-        <g transform="translate(230,0) scale(-1,1)">
-          <use href="#sprig" x="10" y="150" width="120" height="52" transform="rotate(-62 70 176)"/>
-          <use href="#sprig" x="6"  y="66"  width="112" height="48" transform="rotate(-116 62 90)"/>
+  <!-- Botanical line-art library. Drawn as stroked contours so the
+       sprigs read as illustration rather than clip art. -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="sprig" viewBox="0 0 120 52">
+        <g fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round">
+          <path d="M4 44 C30 40 62 32 112 12"/>
+          <path d="M22 41 C24 32 33 27 41 29 C39 37 31 43 22 41Z"/>
+          <path d="M28 43 C24 50 28 56 35 55 C37 49 34 43 28 43Z" opacity=".85"/>
+          <path d="M46 35 C48 26 57 21 65 23 C63 31 55 37 46 35Z"/>
+          <path d="M52 37 C48 44 52 50 59 49 C61 43 58 37 52 37Z" opacity=".85"/>
+          <path d="M70 28 C72 19 81 14 89 16 C87 24 79 30 70 28Z"/>
+          <path d="M76 30 C72 37 76 43 83 42 C85 36 82 30 76 30Z" opacity=".85"/>
+          <path d="M94 20 C96 13 103 9 110 11 C108 17 101 22 94 20Z"/>
         </g>
-      </g>
-      <g opacity=".95">
-        <use href="#bud" x="99" y="188" width="32" height="32"/>
-        <use href="#bud" x="72" y="182" width="22" height="22" transform="rotate(-24 83 193)"/>
-        <use href="#bud" x="136" y="182" width="22" height="22" transform="rotate(24 147 193)"/>
-      </g>
-    </symbol>
-  </defs>
-</svg>
+      </symbol>
 
-<div class="deck">
-  <div class="stage" id="stage">
+      <symbol id="bud" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round">
+          <path d="M12 22 L12 12"/>
+          <path d="M12 12 C7 11 5 6 8 3 C12 4 14 8 12 12Z"/>
+          <path d="M12 12 C17 11 19 6 16 3 C12 4 10 8 12 12Z"/>
+          <path d="M12 17 C9 17 7 15 7 13 C10 13 12 15 12 17Z"/>
+        </g>
+      </symbol>
 
-    <!-- 1. COVER -->
-    <article class="card active" data-card>
-      <div class="card-inner">
-        <div style="position:relative; display:flex; align-items:center; justify-content:center;">
-          <svg class="art-wreath" aria-hidden="true"><use href="#wreath"/></svg>
-          <div style="position:absolute; display:flex; flex-direction:column; align-items:center; gap:2px;">
-            <span class="label" style="letter-spacing:.3em;">for</span>
-            <span class="name">Alyssa</span>
+      <symbol id="rose" viewBox="0 0 40 40">
+        <g fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round">
+          <path d="M20 12 C17 12 16 15 18 17 C21 19 24 16 23 13 C22 9 17 8 14 11 C10 15 12 22 18 24 C25 26 31 20 29 12 C27 5 19 2 12 6 C5 10 4 21 11 28 C17 34 29 33 34 25"/>
+          <path d="M8 30 C4 31 2 35 4 38"/>
+          <path d="M32 30 C36 31 38 34 36 37"/>
+        </g>
+      </symbol>
+
+      <!-- Wreath for the cover: two sprigs a side, the right pair
+           mirrored about the vertical centre line. -->
+      <symbol id="wreath" viewBox="0 0 230 230">
+        <g fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round">
+          <path d="M115 18 C58 18 18 58 18 115 C18 172 58 212 115 212 C172 212 212 172 212 115 C212 58 172 18 115 18" opacity=".18"/>
+        </g>
+        <g>
+          <use href="#sprig" x="10" y="150" width="120" height="52" transform="rotate(-62 70 176)"/>
+          <use href="#sprig" x="6" y="66" width="112" height="48" transform="rotate(-116 62 90)"/>
+          <g transform="translate(230,0) scale(-1,1)">
+            <use href="#sprig" x="10" y="150" width="120" height="52" transform="rotate(-62 70 176)"/>
+            <use href="#sprig" x="6" y="66" width="112" height="48" transform="rotate(-116 62 90)"/>
+          </g>
+        </g>
+        <g opacity=".95">
+          <use href="#bud" x="99" y="188" width="32" height="32"/>
+          <use href="#bud" x="72" y="182" width="22" height="22" transform="rotate(-24 83 193)"/>
+          <use href="#bud" x="136" y="182" width="22" height="22" transform="rotate(24 147 193)"/>
+        </g>
+      </symbol>
+    </defs>
+  </svg>
+
+  <div class="deck">
+    <div class="stage" id="stage">
+
+      <!-- 1 — cover -->
+      <article class="card active" data-card>
+        <div class="card-inner">
+          <div class="cover-mark">
+            <svg class="art-wreath" aria-hidden="true"><use href="#wreath"/></svg>
+            <div class="cover-mark__caption">
+              <span class="label">for</span>
+              <span class="name">Alyssa</span>
+            </div>
+          </div>
+          <p class="soft small" style="max-width:26ch;">A card I couldn't mail you — so I made it instead.</p>
+          <button class="seal" id="seal" aria-label="Break the seal and open the card">✻</button>
+          <span class="hint">break the seal</span>
+        </div>
+      </article>
+
+      <!-- 2 — greeting -->
+      <article class="card" data-card>
+        <div class="card-inner">
+          <svg class="art-sprig" aria-hidden="true"><use href="#sprig"/></svg>
+          <span class="label">the day of</span>
+          <h1>So. Today's the<br>root canal.</h1>
+          <div class="rule-orn"><svg aria-hidden="true"><use href="#bud"/></svg></div>
+          <p>Not the errand anyone hopes to wake up to. I can't sit in that waiting room with you or send you flowers I don't have an address for — so I sent this instead.</p>
+          <p class="soft">Everything in here is genuinely for you. Take it a card at a time.</p>
+        </div>
+      </article>
+
+      <!-- 3 — scripture -->
+      <article class="card" data-card>
+        <div class="card-inner">
+          <span class="label">something to hold</span>
+          <div class="verse" id="verse"></div>
+          <div class="verse-ref" id="verseRef"></div>
+          <div class="rule-orn"><svg aria-hidden="true"><use href="#bud"/></svg></div>
+          <button class="press" id="nextVerse">Another one</button>
+          <span class="hint" id="verseHint">1 of 6</span>
+        </div>
+      </article>
+
+      <!-- 4 — pull a petal -->
+      <article class="card" data-card>
+        <div class="card-inner">
+          <span class="label">pull a petal</span>
+          <h2>Six true things.</h2>
+          <svg class="peony" id="peony" viewBox="0 0 260 260" role="group" aria-label="A flower — pull each petal to read something"></svg>
+          <div class="said" id="said"></div>
+          <span class="hint" id="petalHint">six left</span>
+        </div>
+      </article>
+
+      <!-- 5 — breathe -->
+      <article class="card" data-card>
+        <div class="card-inner">
+          <span class="label">before they call your name</span>
+          <h2>Breathe with this.</h2>
+          <div class="breath-wrap">
+            <svg id="breathBloom" viewBox="0 0 200 200" aria-hidden="true"></svg>
+            <div class="breath-word" id="breathWord">&nbsp;</div>
+          </div>
+          <button class="press quiet" id="breathBtn">Begin</button>
+          <p class="soft small">In as it opens. Out as it closes. Four in, six out — that's the one that actually calms your heart rate down.</p>
+        </div>
+      </article>
+
+      <!-- 6 — candles -->
+      <article class="card" data-card>
+        <div class="card-inner">
+          <span class="label">said on your behalf</span>
+          <h2>I've been praying.</h2>
+          <p class="soft">Light one yourself if you want. Each one is a prayer already said for a steady hand, quick numbing, and a you who isn't scared.</p>
+          <div class="candle-row" id="candleRow"></div>
+          <div class="tally"><span id="tally">0</span> lit</div>
+          <button class="press" id="lightBtn">Light one</button>
+        </div>
+      </article>
+
+      <!-- 7 — the letter -->
+      <article class="card" data-card>
+        <div class="card-inner flush-left">
+          <svg class="art-sprig centred" aria-hidden="true"><use href="#sprig"/></svg>
+          <span class="label" style="align-self:center;">the actual note</span>
+          <div class="letter">
+            <span class="letter__salutation">Alyssa,</span><br><br>
+            I know a root canal is mostly just annoying — an afternoon, some novocaine, a numb cheek at dinner. But hard things are still hard, and small dread is still dread, and I didn't want you sitting in that chair thinking nobody was thinking about you.
+            <br><br>
+            Someone is. <em>I am.</em> I've prayed that the numbing takes fast, that your dentist's hands are steady and unhurried, and that the whole thing turns out to be far less than you built it up to be.
+            <br><br>
+            Mostly I've prayed for the part of you that's a little anxious — that it gets to rest today.
+            <span class="sign">— praying for you</span>
           </div>
         </div>
-        <p class="soft small" style="max-width:26ch;">A card I couldn't mail you — so I made it instead.</p>
-        <button class="seal" id="seal" aria-label="Break the seal and open the card">✻</button>
-        <span class="hint">break the seal</span>
-      </div>
-    </article>
+      </article>
 
-    <!-- 2. GREETING -->
-    <article class="card" data-card>
-      <div class="card-inner">
-        <svg class="art-sprig" aria-hidden="true"><use href="#sprig"/></svg>
-        <span class="label">the day of</span>
-        <h1>So. Today's the<br>root canal.</h1>
-        <div class="rule-orn"><svg aria-hidden="true"><use href="#bud"/></svg></div>
-        <p>Not the errand anyone hopes to wake up to. I can't sit in that waiting room with you or send you flowers I don't have an address for — so I sent this instead.</p>
-        <p class="soft">Everything in here is genuinely for you. Take it a card at a time.</p>
-      </div>
-    </article>
-
-    <!-- 3. VERSE -->
-    <article class="card" data-card>
-      <div class="card-inner">
-        <span class="label">something to hold</span>
-        <div class="verse" id="verse"></div>
-        <div class="verse-ref" id="verseRef"></div>
-        <div class="rule-orn"><svg aria-hidden="true"><use href="#bud"/></svg></div>
-        <button class="press" id="nextVerse">Another one</button>
-        <span class="hint" id="verseHint">1 of 6</span>
-      </div>
-    </article>
-
-    <!-- 4. PETALS -->
-    <article class="card" data-card>
-      <div class="card-inner">
-        <span class="label">pull a petal</span>
-        <h2>Six true things.</h2>
-        <svg class="peony" id="peony" viewBox="0 0 260 260" role="group" aria-label="A flower — pull each petal to read something"></svg>
-        <div class="said" id="said"></div>
-        <span class="hint" id="petalHint">six left</span>
-      </div>
-    </article>
-
-    <!-- 5. BREATHE -->
-    <article class="card" data-card>
-      <div class="card-inner">
-        <span class="label">before they call your name</span>
-        <h2>Breathe with this.</h2>
-        <div class="breath-wrap">
-          <svg id="breathBloom" viewBox="0 0 200 200" aria-hidden="true"></svg>
-          <div class="breath-word" id="breathWord">&nbsp;</div>
+      <!-- 8 — closing -->
+      <article class="card" data-card>
+        <div class="card-inner">
+          <svg class="art-rose" aria-hidden="true"><use href="#rose"/></svg>
+          <span class="label">last thing</span>
+          <h2>Peace be with you,<br>Alyssa.</h2>
+          <div class="rule-orn"><svg aria-hidden="true"><use href="#bud"/></svg></div>
+          <p class="script" style="font-size:1.3rem; max-width:24ch;">"The Lord will fight for you; you need only to be still."</p>
+          <div class="verse-ref">Exodus 14:14</div>
+          <button class="heart" id="heart" aria-label="Tap to send love back">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3">
+              <path d="M12 21C12 21 3.5 15.4 3.5 9.4C3.5 6.4 5.9 4.2 8.6 4.2C10.3 4.2 11.5 5.1 12 6.1C12.5 5.1 13.7 4.2 15.4 4.2C18.1 4.2 20.5 6.4 20.5 9.4C20.5 15.4 12 21 12 21Z"/>
+            </svg>
+          </button>
+          <span class="hint" id="heartHint">tap the heart</span>
         </div>
-        <button class="breath-btn" id="breathBtn">Begin</button>
-        <p class="soft small">In as it opens. Out as it closes. Four in, six out — that's the one that actually calms your heart rate down.</p>
-      </div>
-    </article>
+      </article>
 
-    <!-- 6. CANDLES -->
-    <article class="card" data-card>
-      <div class="card-inner">
-        <span class="label">said on your behalf</span>
-        <h2>I've been praying.</h2>
-        <p class="soft">Light one yourself if you want. Each one is a prayer already said for a steady hand, quick numbing, and a you who isn't scared.</p>
-        <div class="candle-row" id="candleRow"></div>
-        <div class="tally"><span id="tally">0</span> lit</div>
-        <button class="press" id="lightBtn">Light one</button>
-      </div>
-    </article>
+    </div>
 
-    <!-- 7. LETTER -->
-    <article class="card" data-card>
-      <div class="card-inner" style="align-items:flex-start; text-align:left;">
-        <svg class="art-sprig" style="align-self:center;" aria-hidden="true"><use href="#sprig"/></svg>
-        <span class="label" style="align-self:center;">the actual note</span>
-        <div class="letter">
-          <span class="script" style="font-size:1.6rem;">Alyssa,</span><br><br>
-          I know a root canal is mostly just annoying — an afternoon, some novocaine, a numb cheek at dinner. But hard things are still hard, and small dread is still dread, and I didn't want you sitting in that chair thinking nobody was thinking about you.
-          <br><br>
-          Someone is. <em>I am.</em> I've prayed that the numbing takes fast, that your dentist's hands are steady and unhurried, and that the whole thing turns out to be far less than you built it up to be.
-          <br><br>
-          Mostly I've prayed for the part of you that's a little anxious — that it gets to rest today.
-          <span class="sign">— praying for you</span>
-        </div>
-      </div>
-    </article>
-
-    <!-- 8. CLOSING -->
-    <article class="card" data-card>
-      <div class="card-inner">
-        <svg style="width:64px;height:64px;color:var(--blush);" aria-hidden="true"><use href="#rose"/></svg>
-        <span class="label">last thing</span>
-        <h2>Peace be with you,<br>Alyssa.</h2>
-        <div class="rule-orn"><svg aria-hidden="true"><use href="#bud"/></svg></div>
-        <p class="script" style="font-size:1.3rem; max-width:24ch;">"The Lord will fight for you; you need only to be still."</p>
-        <div class="verse-ref">Exodus 14:14</div>
-        <button class="heart" id="heart" aria-label="Tap to send love back">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3">
-            <path d="M12 21C12 21 3.5 15.4 3.5 9.4C3.5 6.4 5.9 4.2 8.6 4.2C10.3 4.2 11.5 5.1 12 6.1C12.5 5.1 13.7 4.2 15.4 4.2C18.1 4.2 20.5 6.4 20.5 9.4C20.5 15.4 12 21 12 21Z"/>
-          </svg>
-        </button>
-        <span class="hint" id="heartHint">tap the heart</span>
-      </div>
-    </article>
-
+    <div class="controls">
+      <button class="nav" id="prev" disabled>Back</button>
+      <div class="buds" id="buds" role="tablist" aria-label="Cards"></div>
+      <button class="nav" id="next">Next</button>
+    </div>
   </div>
 
-  <div class="controls">
-    <button class="nav" id="prev" disabled>Back</button>
-    <div class="buds" id="buds" role="tablist" aria-label="Cards"></div>
-    <button class="nav" id="next">Next</button>
-  </div>
-</div>
-
-<script>
-(() => {
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const NS = 'http://www.w3.org/2000/svg';
-
-  /* ---------- paper grain, generated once ---------- */
-  (function grain(){
-    const s = 140, c = document.createElement('canvas');
-    c.width = c.height = s;
-    const g = c.getContext('2d'), img = g.createImageData(s, s);
-    for (let i = 0; i < img.data.length; i += 4){
-      const v = 236 + Math.random() * 19;
-      img.data[i] = img.data[i+1] = img.data[i+2] = v;
-      img.data[i+3] = 255;
-    }
-    g.putImageData(img, 0, 0);
-    document.documentElement.style.setProperty('--paper-tex', `url(${c.toDataURL()})`);
-  })();
-
-  /* ---------- drifting petals ---------- */
-  const pc = document.getElementById('petals'), px = pc.getContext('2d');
-  let flakes = [];
-  const seed = () => ({
-    x: Math.random() * pc.width,
-    y: Math.random() * -pc.height,
-    r: (7 + Math.random() * 8) * devicePixelRatio,
-    v: (0.18 + Math.random() * 0.32) * devicePixelRatio,
-    sway: 0.5 + Math.random() * 1.1,
-    ph: Math.random() * 6.28,
-    rot: Math.random() * 6.28,
-    rv: (Math.random() - 0.5) * 0.008,
-    tone: Math.random() > 0.55 ? 'rgba(230,179,174,' : 'rgba(242,214,207,'
-  });
-  function sizePetals(){
-    pc.width = innerWidth * devicePixelRatio;
-    pc.height = innerHeight * devicePixelRatio;
-    pc.style.width = innerWidth + 'px';
-    pc.style.height = innerHeight + 'px';
-    flakes = reduce ? [] : Array.from({length: Math.max(7, Math.floor(innerWidth / 130))}, seed);
-  }
-  function loopPetals(t){
-    px.clearRect(0, 0, pc.width, pc.height);
-    for (const f of flakes){
-      f.y += f.v;
-      if (f.y - f.r > pc.height){ Object.assign(f, seed()); f.y = -f.r; }
-      const sx = f.x + Math.sin(t / 1500 * f.sway + f.ph) * 34 * devicePixelRatio;
-      px.save();
-      px.translate(sx, f.y);
-      px.rotate(f.rot + t * f.rv);
-      px.globalAlpha = 0.42;
-      px.fillStyle = f.tone + '1)';
-      px.beginPath();
-      // a petal, not a circle: teardrop bezier
-      px.moveTo(0, -f.r);
-      px.bezierCurveTo(f.r * 0.95, -f.r * 0.35, f.r * 0.62, f.r * 0.85, 0, f.r);
-      px.bezierCurveTo(-f.r * 0.62, f.r * 0.85, -f.r * 0.95, -f.r * 0.35, 0, -f.r);
-      px.fill();
-      px.restore();
-    }
-    requestAnimationFrame(loopPetals);
-  }
-  sizePetals();
-  addEventListener('resize', sizePetals);
-  requestAnimationFrame(loopPetals);
-
-  /* ---------- deck navigation ---------- */
-  const cards = [...document.querySelectorAll('[data-card]')];
-  const stage = document.getElementById('stage');
-  const prevBtn = document.getElementById('prev');
-  const nextBtn = document.getElementById('next');
-  const budsWrap = document.getElementById('buds');
-  let idx = 0;
-
-  cards.forEach((_, i) => {
-    const b = document.createElement('button');
-    b.setAttribute('aria-label', 'Card ' + (i + 1));
-    b.addEventListener('click', () => go(i));
-    budsWrap.appendChild(b);
-  });
-
-  // the active card sits in normal flow, so the stage sizes itself;
-  // this stays as the hook for anything that needs a nudge after content grows.
-  function fitStage(){ /* no-op: flow handles it */ }
-
-  function go(n){
-    idx = Math.max(0, Math.min(cards.length - 1, n));
-    cards.forEach((c, i) => c.classList.toggle('active', i === idx));
-    [...budsWrap.children].forEach((b, i) => b.classList.toggle('on', i <= idx));
-    prevBtn.disabled = idx === 0;
-    nextBtn.textContent = idx === cards.length - 1 ? 'Start over' : 'Next';
-    requestAnimationFrame(fitStage);
-  }
-  prevBtn.addEventListener('click', () => go(idx - 1));
-  nextBtn.addEventListener('click', () => go(idx === cards.length - 1 ? 0 : idx + 1));
-  addEventListener('resize', fitStage);
-  document.getElementById('seal').addEventListener('click', () => go(1));
-
-  // swipe
-  let tx = 0, ty = 0;
-  addEventListener('touchstart', e => { tx = e.changedTouches[0].clientX; ty = e.changedTouches[0].clientY; }, {passive:true});
-  addEventListener('touchend', e => {
-    const dx = e.changedTouches[0].clientX - tx;
-    const dy = e.changedTouches[0].clientY - ty;
-    if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.6) go(idx + (dx < 0 ? 1 : -1));
-  }, {passive:true});
-  addEventListener('keydown', e => {
-    if (e.key === 'ArrowRight') go(idx + 1);
-    if (e.key === 'ArrowLeft') go(idx - 1);
-  });
-
-  /* ---------- verses ---------- */
-  const verses = [
-    ['Do not be anxious about anything, but in every situation, by prayer and petition, present your requests to God.', 'Philippians 4:6'],
-    ['When I am afraid, I put my trust in you.', 'Psalm 56:3'],
-    ['Peace I leave with you; my peace I give you. Do not let your hearts be troubled and do not be afraid.', 'John 14:27'],
-    ['The Lord is close to the brokenhearted.', 'Psalm 34:18'],
-    ['He heals the brokenhearted and binds up their wounds.', 'Psalm 147:3'],
-    ['Cast all your anxiety on him because he cares for you.', '1 Peter 5:7']
-  ];
-  let vi = 0;
-  const vEl = document.getElementById('verse');
-  const vRef = document.getElementById('verseRef');
-  const vHint = document.getElementById('verseHint');
-  function paintVerse(){
-    vEl.style.opacity = 0;
-    setTimeout(() => {
-      vEl.textContent = '“' + verses[vi][0] + '”';
-      vRef.textContent = verses[vi][1];
-      vHint.textContent = (vi + 1) + ' of ' + verses.length;
-      vEl.style.opacity = 1;
-      fitStage();
-    }, reduce ? 0 : 180);
-  }
-  document.getElementById('nextVerse').addEventListener('click', () => { vi = (vi + 1) % verses.length; paintVerse(); });
-  paintVerse();
-
-  /* ---------- petal pull ---------- */
-  const truths = [
-    'You are far braver than this day is asking you to be.',
-    'Being a little scared and going anyway is the whole definition of courage.',
-    'The world is genuinely warmer because you are the kind of person you are.',
-    'Your smile is worth every bit of this — and it is coming back by dinner.',
-    'You are prayed for by name. Not vaguely. By name.',
-    'By tonight this is just a story you tell. Not a thing you are in.'
-  ];
-  const peony = document.getElementById('peony');
-  const said = document.getElementById('said');
-  const petalHint = document.getElementById('petalHint');
-  const CX = 130, CY = 130;
-  const words = ['six','five','four','three','two','one'];
-  let pulled = 0;
-
-  // two rings of petals for a real bloom, outer ring is pullable
-  function petalPath(len, wide){
-    return `M ${CX} ${CY}
-            C ${CX - wide} ${CY - len * 0.45}, ${CX - wide * 0.75} ${CY - len * 0.86}, ${CX} ${CY - len}
-            C ${CX + wide * 0.75} ${CY - len * 0.86}, ${CX + wide} ${CY - len * 0.45}, ${CX} ${CY} Z`;
-  }
-  // inner ring (decorative, deeper tone)
-  for (let i = 0; i < 6; i++){
-    const g = document.createElementNS(NS, 'g');
-    g.setAttribute('transform', `rotate(${i * 60 + 30} ${CX} ${CY})`);
-    const p = document.createElementNS(NS, 'path');
-    p.setAttribute('d', petalPath(62, 27));
-    p.setAttribute('fill', '#dda29d');
-    p.setAttribute('stroke', '#c98d89');
-    p.setAttribute('stroke-width', '.8');
-    g.appendChild(p);
-    peony.appendChild(g);
-  }
-  // outer ring — the pullable ones
-  truths.forEach((line, i) => {
-    const g = document.createElementNS(NS, 'g');
-    g.setAttribute('class', 'pt');
-    g.setAttribute('transform', `rotate(${i * 60} ${CX} ${CY})`);
-    g.setAttribute('tabindex', '0');
-    g.setAttribute('role', 'button');
-    g.setAttribute('aria-label', 'Pull a petal');
-    const p = document.createElementNS(NS, 'path');
-    p.setAttribute('class', 'pt-shape');
-    p.setAttribute('d', petalPath(112, 44));
-    p.setAttribute('fill', i % 2 ? '#f2d6cf' : '#e6b3ae');
-    p.setAttribute('stroke', '#d49a94');
-    p.setAttribute('stroke-width', '.9');
-    // a faint crease down the middle, the way a real petal has one
-    const crease = document.createElementNS(NS, 'path');
-    crease.setAttribute('d', `M ${CX} ${CY - 12} L ${CX} ${CY - 100}`);
-    crease.setAttribute('stroke', '#cf918b');
-    crease.setAttribute('stroke-width', '.7');
-    crease.setAttribute('opacity', '.55');
-    crease.setAttribute('fill', 'none');
-    g.append(p, crease);
-
-    const pull = () => {
-      if (g.classList.contains('gone')) return;
-      const drift = (Math.random() - 0.5) * 70;
-      g.style.transform = `translate(${drift}px, 210px) rotate(${drift > 0 ? 55 : -55}deg) scale(.7)`;
-      g.classList.add('gone');
-      pulled++;
-      said.classList.remove('show');
-      setTimeout(() => {
-        said.textContent = truths[i];
-        said.classList.add('show');
-        fitStage();
-      }, reduce ? 0 : 180);
-      const left = truths.length - pulled;
-      petalHint.textContent = left ? words[left - 1] + ' left' : 'every one of them was true';
-    };
-    g.addEventListener('click', pull);
-    g.addEventListener('keydown', e => {
-      if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); pull(); }
-    });
-    peony.appendChild(g);
-  });
-  // seed centre
-  const core = document.createElementNS(NS, 'circle');
-  core.setAttribute('cx', CX); core.setAttribute('cy', CY); core.setAttribute('r', 21);
-  core.setAttribute('fill', '#c9a05c');
-  peony.appendChild(core);
-  for (let i = 0; i < 14; i++){
-    const a = (i / 14) * 6.28, rr = 9 + (i % 3) * 4;
-    const d = document.createElementNS(NS, 'circle');
-    d.setAttribute('cx', CX + Math.cos(a) * rr);
-    d.setAttribute('cy', CY + Math.sin(a) * rr);
-    d.setAttribute('r', 1.9);
-    d.setAttribute('fill', '#8d6a34');
-    d.setAttribute('opacity', '.8');
-    peony.appendChild(d);
-  }
-
-  /* ---------- breathing bloom ---------- */
-  const bloom = document.getElementById('breathBloom');
-  for (let ring = 0; ring < 2; ring++){
-    for (let i = 0; i < 6; i++){
-      const g = document.createElementNS(NS, 'g');
-      g.setAttribute('transform', `rotate(${i * 60 + ring * 30} 100 100)`);
-      const p = document.createElementNS(NS, 'path');
-      const len = ring ? 58 : 84, wide = ring ? 25 : 34;
-      p.setAttribute('d', `M 100 100 C ${100 - wide} ${100 - len * .45}, ${100 - wide * .75} ${100 - len * .86}, 100 ${100 - len} C ${100 + wide * .75} ${100 - len * .86}, ${100 + wide} ${100 - len * .45}, 100 100 Z`);
-      p.setAttribute('fill', ring ? '#dda29d' : '#f2d6cf');
-      p.setAttribute('stroke', '#d49a94');
-      p.setAttribute('stroke-width', '.8');
-      g.appendChild(p);
-      bloom.appendChild(g);
-    }
-  }
-  const bcore = document.createElementNS(NS, 'circle');
-  bcore.setAttribute('cx', 100); bcore.setAttribute('cy', 100); bcore.setAttribute('r', 17);
-  bcore.setAttribute('fill', '#c9a05c');
-  bloom.appendChild(bcore);
-
-  const breathBtn = document.getElementById('breathBtn');
-  const breathWord = document.getElementById('breathWord');
-  let breathing = false, timers = [];
-  function clearTimers(){ timers.forEach(clearTimeout); timers = []; }
-  function cycle(){
-    bloom.style.transitionDuration = '4s';
-    bloom.classList.add('open');
-    breathWord.textContent = 'in';
-    timers.push(setTimeout(() => {
-      breathWord.textContent = 'hold';
-      timers.push(setTimeout(() => {
-        bloom.style.transitionDuration = '6s';
-        bloom.classList.remove('open');
-        breathWord.textContent = 'out';
-        timers.push(setTimeout(cycle, 6000));
-      }, 1500));
-    }, 4000));
-  }
-  breathBtn.addEventListener('click', () => {
-    breathing = !breathing;
-    if (breathing){ breathBtn.textContent = 'Stop'; cycle(); }
-    else {
-      clearTimers();
-      bloom.style.transitionDuration = '.8s';
-      bloom.classList.remove('open');
-      breathWord.innerHTML = '&nbsp;';
-      breathBtn.textContent = 'Begin';
-    }
-  });
-
-  /* ---------- candles ---------- */
-  const row = document.getElementById('candleRow');
-  const tallyEl = document.getElementById('tally');
-  let lit = 0;
-  document.getElementById('lightBtn').addEventListener('click', () => {
-    lit++;
-    tallyEl.textContent = lit;
-    const d = document.createElement('div');
-    d.className = 'mini';
-    d.innerHTML = `<svg viewBox="0 0 15 40" width="100%" height="100%">
-      <ellipse cx="7.5" cy="6" rx="6.5" ry="5" fill="#e8c98f" opacity=".28"/>
-      <path d="M7.5 1 C10 5.5 9.2 9 7.5 10 C5.8 9 5 5.5 7.5 1Z" fill="#d99b4e"/>
-      <path d="M7.5 4 C8.7 6.4 8.3 8.3 7.5 9 C6.7 8.3 6.3 6.4 7.5 4Z" fill="#f6e2b4"/>
-      <rect x="4" y="11" width="7" height="27" rx="1.4" fill="#f2ece0"/>
-      <rect x="4" y="11" width="2.6" height="27" rx="1.2" fill="#dcd2c0" opacity=".8"/>
-    </svg>`;
-    row.appendChild(d);
-    if (row.children.length > 24) row.removeChild(row.firstChild);
-    fitStage();
-  });
-
-  /* ---------- heart ---------- */
-  const heart = document.getElementById('heart');
-  const heartHint = document.getElementById('heartHint');
-  let loved = false;
-  heart.addEventListener('click', () => {
-    loved = !loved;
-    heart.classList.toggle('lit', loved);
-    heart.querySelector('path').setAttribute('fill', loved ? 'currentColor' : 'none');
-    heartHint.textContent = loved ? 'received — and returned' : 'tap the heart';
-  });
-
-  /* ---------- go ---------- */
-  go(0);
-  addEventListener('load', fitStage);
-  setTimeout(fitStage, 400);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitStage);
-})();
-</script>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
