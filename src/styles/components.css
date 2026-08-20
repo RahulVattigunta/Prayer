@@ -1,0 +1,522 @@
+/* ---------------------------------------------------------------
+   Everything you can touch, plus the drawn botanicals.
+   --------------------------------------------------------------- */
+
+/* --- botanical line art ------------------------------------- */
+
+.art-wreath {
+  width: 230px;
+  height: 230px;
+  color: var(--sage);
+}
+
+.art-sprig {
+  width: 120px;
+  height: 52px;
+  color: var(--sage);
+}
+
+.art-sprig.centred {
+  align-self: center;
+}
+
+.art-rose {
+  width: 64px;
+  height: 64px;
+  color: var(--blush);
+}
+
+/* --- deck navigation ---------------------------------------- */
+
+.controls {
+  margin-top: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.nav {
+  appearance: none;
+  background: rgba(247, 241, 230, 0.08);
+  border: 1px solid rgba(247, 241, 230, 0.28);
+  color: #f0e6d8;
+  font-family: var(--body);
+  font-size: 0.82rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 9px 17px;
+  border-radius: 2px;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.nav:hover {
+  background: rgba(247, 241, 230, 0.16);
+  border-color: rgba(247, 241, 230, 0.5);
+}
+
+.nav:focus-visible {
+  outline: 2px solid var(--blush);
+  outline-offset: 3px;
+}
+
+.nav[disabled] {
+  opacity: 0.28;
+  cursor: default;
+}
+
+.buds {
+  display: flex;
+  gap: 8px;
+}
+
+.buds button {
+  width: 9px;
+  height: 9px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(247, 241, 230, 0.45);
+  background: transparent;
+  cursor: pointer;
+  transition:
+    background 0.25s ease,
+    transform 0.25s ease;
+}
+
+.buds button.on {
+  background: var(--blush);
+  border-color: var(--blush);
+  transform: scale(1.15);
+}
+
+.buds button:focus-visible {
+  outline: 2px solid var(--blush);
+  outline-offset: 3px;
+}
+
+/* --- wax seal ------------------------------------------------ */
+
+.seal {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 30%, #9c4f6c, var(--plum-deep) 72%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--blush-pale);
+  font-family: var(--display);
+  font-size: 1.25rem;
+  box-shadow:
+    0 5px 14px rgba(92, 44, 66, 0.42),
+    inset 0 -3px 7px rgba(0, 0, 0, 0.28),
+    inset 0 3px 6px rgba(255, 255, 255, 0.14);
+  border: none;
+  cursor: pointer;
+  transition:
+    transform 0.25s var(--ease-spring),
+    box-shadow 0.25s ease;
+}
+
+.seal:hover {
+  transform: scale(1.07) rotate(-5deg);
+}
+
+.seal:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 4px;
+}
+
+/* --- buttons ------------------------------------------------- */
+
+.press {
+  appearance: none;
+  background: linear-gradient(180deg, #8a4a63, var(--plum-deep));
+  border: none;
+  color: #f6e9e2;
+  font-family: var(--body);
+  font-size: 0.8rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  padding: 11px 24px;
+  border-radius: 2px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(92, 44, 66, 0.35);
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.2s ease;
+}
+
+.press:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 7px 18px rgba(92, 44, 66, 0.45);
+}
+
+.press:active {
+  transform: none;
+}
+
+.press:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.press.quiet {
+  background: transparent;
+  border: 1px solid rgba(122, 63, 87, 0.35);
+  color: var(--plum);
+  box-shadow: none;
+}
+
+.press.quiet:hover {
+  background: rgba(122, 63, 87, 0.08);
+  transform: none;
+  box-shadow: none;
+}
+
+/* --- the story card ------------------------------------------ */
+
+.story {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  width: 100%;
+}
+
+.story__bubble {
+  position: relative;
+  align-self: center;
+  max-width: 30ch;
+  min-height: 5.6em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 16px 20px;
+  background: rgba(255, 253, 248, 0.72);
+  border: 1px solid var(--rule-plum);
+  border-radius: 14px;
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--ink);
+  opacity: 0;
+  transform: translateY(6px);
+  transition:
+    opacity 0.35s ease,
+    transform 0.35s var(--ease-settle);
+}
+
+.story__bubble.show {
+  opacity: 1;
+  transform: none;
+}
+
+/* the tail points at whoever is talking */
+.story__bubble::after {
+  content: "";
+  position: absolute;
+  bottom: -7px;
+  width: 12px;
+  height: 12px;
+  background: rgba(255, 253, 248, 0.72);
+  border-right: 1px solid var(--rule-plum);
+  border-bottom: 1px solid var(--rule-plum);
+  transform: rotate(45deg);
+  transition: left 0.35s var(--ease-settle);
+}
+
+.story__bubble[data-who="him"]::after {
+  left: 22%;
+}
+
+.story__bubble[data-who="her"]::after {
+  left: 74%;
+}
+
+/* at a fork nobody is speaking, so the tail steps aside */
+.story__bubble[data-who="prompt"] {
+  font-family: var(--display);
+  color: var(--plum-deep);
+  background: transparent;
+  border-style: dashed;
+}
+
+.story__bubble[data-who="prompt"]::after {
+  display: none;
+}
+
+.story__cast {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 26px;
+  width: 100%;
+  cursor: pointer;
+}
+
+.story__char {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  opacity: 0.45;
+  transform: scale(0.92);
+  transition:
+    opacity 0.35s ease,
+    transform 0.35s var(--ease-spring);
+}
+
+.story__char svg {
+  width: 88px;
+  height: 121px;
+  display: block;
+}
+
+.story__char figcaption,
+.story__name {
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--plum);
+  opacity: 0.8;
+}
+
+/* the one talking leans in */
+.story__cast[data-speaking="him"] .story__char[data-who="him"],
+.story__cast[data-speaking="her"] .story__char[data-who="her"] {
+  opacity: 1;
+  transform: scale(1.04);
+}
+
+/* display:flex outranks the UA rule for [hidden], so state it explicitly
+   or the container keeps its gap in the layout while "hidden" */
+.story__choices[hidden] {
+  display: none;
+}
+
+.story__choices {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  width: 100%;
+  max-width: 300px;
+}
+
+.story__choice {
+  text-transform: none;
+  letter-spacing: 0.02em;
+  font-size: 0.92rem;
+  padding: 12px 18px;
+}
+
+/* --- scripture ----------------------------------------------- */
+
+.verse {
+  font-family: var(--display);
+  font-size: 1.24rem;
+  line-height: 1.55;
+  color: var(--plum-deep);
+  max-width: 26ch;
+  min-height: 6.2em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.3s ease;
+}
+
+.verse-ref {
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 600;
+}
+
+/* --- the peony you pull petals from -------------------------- */
+
+.peony {
+  width: min(78vw, 260px);
+  height: min(78vw, 260px);
+  overflow: visible;
+}
+
+.petal {
+  cursor: pointer;
+  transform-origin: 130px 130px;
+  transition:
+    transform 0.75s cubic-bezier(0.3, 0.9, 0.4, 1),
+    opacity 0.75s ease;
+}
+
+.petal:hover .petal__shape {
+  filter: brightness(1.05);
+}
+
+.petal.pulled {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Chromium paints a UA focus ring on a focusable <g>, which lands as a
+   black box over the card. Suppress it and show focus on the petal itself. */
+.petal:focus,
+.petal:focus-visible {
+  outline: none;
+}
+
+.petal:focus-visible .petal__shape {
+  stroke: var(--gold);
+  stroke-width: 2.5;
+}
+
+.said {
+  font-family: var(--display);
+  font-size: 1.1rem;
+  line-height: 1.55;
+  color: var(--plum-deep);
+  max-width: 27ch;
+  min-height: 4.6em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: translateY(5px);
+  transition:
+    opacity 0.4s ease,
+    transform 0.4s ease;
+}
+
+.said.show {
+  opacity: 1;
+  transform: none;
+}
+
+/* --- breathing bloom ----------------------------------------- */
+
+.breath-wrap {
+  width: 210px;
+  height: 210px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+#breathBloom {
+  width: 100%;
+  height: 100%;
+  transform: scale(0.58);
+  transition: transform 4s cubic-bezier(0.4, 0, 0.4, 1);
+}
+
+#breathBloom.open {
+  transform: scale(1);
+}
+
+.breath-word {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--script);
+  font-size: 1.5rem;
+  color: var(--plum-deep);
+  pointer-events: none;
+}
+
+/* --- the letter ---------------------------------------------- */
+
+.letter {
+  font-size: 1.02rem;
+  line-height: 1.78;
+  color: var(--ink);
+  text-align: left;
+  max-width: 33ch;
+}
+
+.letter em {
+  color: var(--plum);
+  font-style: italic;
+}
+
+.letter__salutation {
+  font-family: var(--script);
+  font-size: 1.6rem;
+  color: var(--plum);
+}
+
+.sign {
+  display: block;
+  margin-top: 18px;
+  font-family: var(--script);
+  font-size: 1.5rem;
+  color: var(--plum);
+  text-align: right;
+}
+
+/* --- candles -------------------------------------------------- */
+
+.candle-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 9px;
+  min-height: 56px;
+  max-width: 280px;
+}
+
+.candle {
+  width: 15px;
+  height: 40px;
+  animation: candle-rise 0.45s var(--ease-spring) both;
+}
+
+@keyframes candle-rise {
+  from {
+    opacity: 0;
+    transform: translateY(7px) scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.tally {
+  font-family: var(--display);
+  color: var(--plum);
+  font-size: 0.95rem;
+}
+
+/* --- closing heart -------------------------------------------- */
+
+.heart {
+  appearance: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  width: 44px;
+  height: 44px;
+  color: var(--blush);
+  transition:
+    transform 0.25s var(--ease-spring),
+    color 0.3s ease;
+}
+
+.heart.lit {
+  color: var(--plum);
+  transform: scale(1.12);
+}
+
+.heart:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}

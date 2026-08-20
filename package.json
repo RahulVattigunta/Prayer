@@ -1,0 +1,17 @@
+{
+  "name": "prayer-card",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A keepsake greeting card of prayer and encouragement for Alyssa.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "build:single": "vite build && node scripts/build-single-file.mjs",
+    "host": "vite --host"
+  },
+  "devDependencies": {
+    "vite": "^8.2.2"
+  }
+}

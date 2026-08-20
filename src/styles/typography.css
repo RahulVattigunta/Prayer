@@ -1,0 +1,96 @@
+/* ---------------------------------------------------------------
+   Type scale and the ornamental rule.
+
+   Three faces, three jobs:
+     Gilda Display  — headings and set scripture
+     EB Garamond    — everything you actually read
+     Petit Formal   — her name and the signature only
+   --------------------------------------------------------------- */
+
+.label {
+  font-family: var(--body);
+  font-size: 0.66rem;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--plum);
+  opacity: 0.75;
+  font-weight: 600;
+}
+
+h1,
+h2 {
+  font-family: var(--display);
+  font-weight: 400;
+  color: var(--plum-deep);
+  margin: 0;
+  text-wrap: balance;
+  line-height: 1.22;
+}
+
+h1 {
+  font-size: clamp(1.9rem, 7.4vw, 2.35rem);
+}
+
+h2 {
+  font-size: clamp(1.35rem, 5.6vw, 1.6rem);
+}
+
+.script {
+  font-family: var(--script);
+  color: var(--plum);
+  line-height: 1.3;
+}
+
+.name {
+  font-family: var(--script);
+  font-size: clamp(3rem, 13vw, 3.9rem);
+  color: var(--plum);
+  line-height: 1;
+  display: block;
+}
+
+p {
+  font-size: 1.03rem;
+  line-height: 1.68;
+  color: var(--ink);
+  margin: 0;
+  max-width: 31ch;
+}
+
+p.soft {
+  color: var(--ink-soft);
+}
+
+.small {
+  font-size: 0.85rem;
+}
+
+.hint {
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+  letter-spacing: 0.02em;
+}
+
+/* a hairline rule broken by a single drawn bud */
+.rule-orn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: 100%;
+  max-width: 210px;
+}
+
+.rule-orn::before,
+.rule-orn::after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background: var(--rule);
+}
+
+.rule-orn svg {
+  width: 15px;
+  height: 15px;
+  color: var(--sage);
+}

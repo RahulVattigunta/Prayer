@@ -1,0 +1,53 @@
+/* ---------------------------------------------------------------
+   Reset, page ground, and the ambient petal layer.
+   --------------------------------------------------------------- */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background:
+    radial-gradient(ellipse 90% 60% at 50% 0%, var(--surface-glow) 0%, transparent 60%),
+    linear-gradient(170deg, var(--surface-top) 0%, var(--surface-bottom) 100%);
+  background-color: var(--surface-bottom);
+  color: var(--ink);
+  font-family: var(--body);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 26px 16px 30px;
+}
+
+/* petals drift above the card, the way they would if you were
+   holding it outdoors */
+#petals {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.deck {
+  position: relative;
+  width: min(94vw, 430px);
+  z-index: 2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

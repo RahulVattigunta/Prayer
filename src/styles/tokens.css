@@ -1,0 +1,63 @@
+/* ---------------------------------------------------------------
+   Design tokens.
+
+   This card is deliberately single-theme: it is a piece of printed
+   stationery, so it has one look on any device. Every colour is
+   declared explicitly rather than inherited from the host page.
+   --------------------------------------------------------------- */
+
+:root {
+  /* paper stock */
+  --paper: #f7f1e6;
+  --paper-deep: #efe6d6;
+  --paper-edge: #e3d7c2;
+
+  /* ink */
+  --ink: #3b2f36;
+  --ink-soft: #6c5b62;
+
+  /* the accent family — plum is the voice of the card */
+  --plum: #7a3f57;
+  --plum-deep: #5c2c42;
+
+  /* florals */
+  --blush: #e6b3ae;
+  --blush-pale: #f2d6cf;
+  --petal-mid: #dda29d;
+  --petal-edge: #d49a94;
+  --petal-crease: #cf918b;
+
+  /* the two of you */
+  --skin: #e9c3a4;
+  --skin-line: #c99a76;
+  --cheek: rgba(216, 122, 118, 0.42);
+  --hair-her: #4a2f31;
+  --hair-him: #3a2a24;
+  --feature: #4a3229;
+
+  /* foliage + foil */
+  --sage: #8b9c7d;
+  --sage-deep: #6b7d5e;
+  --gold: #b58a4a;
+  --gold-deep: #8d6a34;
+  --gold-seed: #c9a05c;
+
+  /* structure */
+  --rule: rgba(59, 47, 54, 0.16);
+  --rule-plum: rgba(122, 63, 87, 0.22);
+  --rule-plum-faint: rgba(122, 63, 87, 0.1);
+
+  /* the surface the card rests on */
+  --surface-top: #4a3b43;
+  --surface-bottom: #2f262c;
+  --surface-glow: #6f5a63;
+
+  /* type */
+  --display: "Gilda Display", "Hoefler Text", Georgia, serif;
+  --body: "EB Garamond", "Iowan Old Style", Georgia, serif;
+  --script: "Petit Formal Script", cursive;
+
+  /* motion */
+  --ease-settle: cubic-bezier(0.2, 0.7, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.5, 0.64, 1);
+}
