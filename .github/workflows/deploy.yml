@@ -32,6 +32,8 @@ jobs:
       - run: npm run build
         env:
           NODE_ENV: production
+          # a Pages project site lives under /<repo>/, not the domain root
+          BASE_PATH: /Prayer/
 
       - uses: actions/configure-pages@v5
 

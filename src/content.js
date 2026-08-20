@@ -13,8 +13,8 @@
  * splitting it.
  */
 export const STORY = [
-  { who: 'her', mood: 'worried', text: "Ugh. It's today. The root canal." },
-  { who: 'him', mood: 'soft', text: "I know. I've been thinking about it all morning." },
+  { who: 'her', mood: 'worried', text: "Ugh. It's tomorrow. The root canal." },
+  { who: 'him', mood: 'soft', text: "I know. I've been thinking about it all day." },
   { who: 'her', mood: 'brave', text: "I'm fine. It's not a big deal." },
   { who: 'her', mood: 'sheepish', text: '...okay. It is a little bit of a deal.' },
   {
@@ -42,7 +42,7 @@ export const STORY = [
   },
   { who: 'him', mood: 'smile', text: "Also — I've been praying about it." },
   { who: 'her', mood: 'surprised', text: 'You have?' },
-  { who: 'him', mood: 'warm', text: 'Since this morning. By name. Yours.' },
+  { who: 'him', mood: 'warm', text: 'All day. By name. Yours.' },
   { who: 'her', mood: 'soft', text: '...that actually helps more than I expected it to.' },
   { who: 'him', mood: 'warm', text: "Good. That's the whole idea." },
   { who: 'her', mood: 'smile', text: 'Okay. Okay. I can do this.' },
@@ -70,9 +70,9 @@ export const TRUTHS = [
   'You are far braver than this day is asking you to be.',
   'Being a little scared and going anyway is the whole definition of courage.',
   'The world is genuinely warmer because you are the kind of person you are.',
-  'Your smile is worth every bit of this — and it is coming back by dinner.',
+  'Your smile is worth every bit of this — and it is coming back by tomorrow night.',
   'You are prayed for by name. Not vaguely. By name.',
-  'By tonight this is just a story you tell. Not a thing you are in.'
+  'This time tomorrow it is just a story you tell. Not a thing you are in.'
 ];
 
 /**
